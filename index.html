@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关羽过五关斩六将 v3.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-bar">
+            <div id="left-ui">
+                <div id="level-display">关卡: <span id="level">1</span> - <span id="room-info">1/3</span></div>
+                <div id="bombs-display"><span class="icon">💣</span> <span id="bombs">3</span></div>
+                <div id="keys-display"><span class="icon">🔑</span> <span id="keys">0</span></div>
+            </div>
+            <div id="health-bar">
+                <div id="hearts"></div>
+            </div>
+            <div id="right-ui">
+                <div id="score-display">分数: <span id="score">0</span></div>
+                <div id="kills-display">击杀: <span id="kills">0</span></div>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="item-slots">
+            <div class="item-slot" id="slot-0"></div>
+            <div class="item-slot" id="slot-1"></div>
+            <div class="item-slot" id="slot-2"></div>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="overlay">
+        <div class="menu-content">
+            <h1>关羽过五关斩六将</h1>
+            <div class="subtitle">Guan Yu's Journey</div>
+            <div class="difficulty-select">
+                <button class="diff-btn" data-diff="easy">简单</button>
+                <button class="diff-btn selected" data-diff="normal">普通</button>
+                <button class="diff-btn" data-diff="hard">困难</button>
+            </div>
+            <div class="instructions">
+                <p><span class="key">W A S D</span> 移动</p>
+                <p><span class="key">空格</span> 攻击（挥刀）</p>
+                <p><span class="key">B</span> 放置炸弹</p>
+                <p><span class="key">Q</span> 快速拾取</p>
+                <p><span class="key">ESC</span> 暂停</p>
+            </div>
+            <button id="start-btn" class="menu-btn">开始游戏</button>
+            <div class="decorative-line"></div>
+            <div class="version">v3.0 完整版 - 有关公模型+炸弹系统</div>
+        </div>
+    </div>
+
+    <div id="level-intro" class="overlay hidden">
+        <div class="level-content">
+            <h2 id="level-name">第一关: 东岭关</h2>
+            <p id="level-boss">守将: 孔秀</p>
+            <div class="level-info">
+                <p>关羽护送二位嫂嫂，千里走单骑</p>
+                <p>途经五关，必斩六将</p>
+            </div>
+            <div id="room-count">剩余房间: <span id="rooms-left">3</span></div>
+        </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+        <div class="menu-content">
+            <h2>游戏暂停</h2>
+            <div class="pause-stats">
+                <p>当前分数: <span id="pause-score">0</span></p>
+                <p>当前关卡: <span id="pause-level">1</span></p>
+                <p>击杀数: <span id="pause-kills">0</span></p>
+            </div>
+            <button id="resume-btn" class="menu-btn">继续游戏</button>
+            <button id="restart-btn" class="menu-btn">重新开始</button>
+        </div>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+        <div class="menu-content">
+            <h2>游戏结束</h2>
+            <div class="gameover-stats">
+                <p>最终得分: <span id="final-score">0</span></p>
+                <p>击杀数: <span id="final-kills">0</span></p>
+                <p>到达关卡: <span id="final-level">1</span></p>
+            </div>
+            <p id="death-message">关羽败走麦城...</p>
+            <button id="retry-btn" class="menu-btn">重新开始</button>
+        </div>
+    </div>
+
+    <div id="victory-screen" class="overlay hidden">
+        <div class="menu-content">
+            <h1>通关!</h1>
+            <div class="victory-stats">
+                <p>关羽过五关斩六将，成功护送二位嫂嫂!</p>
+                <p>最终得分: <span id="victory-score">0</span></p>
+                <p>总击杀数: <span id="victory-kills">0</span></p>
+                <p>死亡次数: <span id="victory-deaths">0</span></p>
+                <p>用时: <span id="victory-time">00:00</span></p>
+            </div>
+            <div id="final-evaluation"></div>
+            <button id="victory-retry-btn" class="menu-btn">再玩一次</button>
+        </div>
+    </div>
+
+    <div id="boss-intro" class="overlay hidden">
+        <div class="boss-content">
+            <h2 id="boss-name">孔秀 登场!</h2>
+            <p id="boss-title">东岭关守将</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
